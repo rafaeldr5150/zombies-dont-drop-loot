@@ -1,15 +1,11 @@
 # Godot
 .godot/
-*.import
 export.cfg
 export_presets.cfg
 
 # Mono/C# (não usamos, mas por segurança)
 .mono/
 data_*/
-
-# Claude Code (interno)
-.claude/
 
 # OS
 .DS_Store

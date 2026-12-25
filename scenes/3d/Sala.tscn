@@ -1,0 +1,99 @@
+[gd_scene load_steps=13 format=3]
+
+[sub_resource type="StandardMaterial3D" id="chao"]
+albedo_color = Color(0.32, 0.3, 0.28, 1)
+
+[sub_resource type="StandardMaterial3D" id="parede"]
+albedo_color = Color(0.45, 0.42, 0.52, 1)
+
+[sub_resource type="BoxMesh" id="mesh_Chao"]
+size = Vector3(21, 0.5, 13)
+material = SubResource("chao")
+
+[sub_resource type="BoxShape3D" id="forma_Chao"]
+size = Vector3(21, 0.5, 13)
+
+[sub_resource type="BoxMesh" id="mesh_ParedeFundo"]
+size = Vector3(21, 2.5, 0.5)
+material = SubResource("parede")
+
+[sub_resource type="BoxShape3D" id="forma_ParedeFundo"]
+size = Vector3(21, 2.5, 0.5)
+
+[sub_resource type="BoxMesh" id="mesh_ParedeFrente"]
+size = Vector3(21, 0.5, 0.5)
+material = SubResource("parede")
+
+[sub_resource type="BoxShape3D" id="forma_ParedeFrente"]
+size = Vector3(21, 0.5, 0.5)
+
+[sub_resource type="BoxMesh" id="mesh_ParedeEsquerda"]
+size = Vector3(0.5, 2.5, 12)
+material = SubResource("parede")
+
+[sub_resource type="BoxShape3D" id="forma_ParedeEsquerda"]
+size = Vector3(0.5, 2.5, 12)
+
+[sub_resource type="BoxMesh" id="mesh_ParedeDireita"]
+size = Vector3(0.5, 2.5, 12)
+material = SubResource("parede")
+
+[sub_resource type="BoxShape3D" id="forma_ParedeDireita"]
+size = Vector3(0.5, 2.5, 12)
+
+[node name="Sala" type="Node3D"]
+
+[node name="Chao" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, 0)
+collision_layer = 4
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Chao"]
+mesh = SubResource("mesh_Chao")
+
+[node name="Forma" type="CollisionShape3D" parent="Chao"]
+shape = SubResource("forma_Chao")
+
+[node name="ParedeFundo" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, -6.25)
+collision_layer = 4
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="ParedeFundo"]
+mesh = SubResource("mesh_ParedeFundo")
+
+[node name="Forma" type="CollisionShape3D" parent="ParedeFundo"]
+shape = SubResource("forma_ParedeFundo")
+
+[node name="ParedeFrente" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 6.25)
+collision_layer = 4
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="ParedeFrente"]
+mesh = SubResource("mesh_ParedeFrente")
+
+[node name="Forma" type="CollisionShape3D" parent="ParedeFrente"]
+shape = SubResource("forma_ParedeFrente")
+
+[node name="ParedeEsquerda" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.25, 1.25, 0)
+collision_layer = 4
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="ParedeEsquerda"]
+mesh = SubResource("mesh_ParedeEsquerda")
+
+[node name="Forma" type="CollisionShape3D" parent="ParedeEsquerda"]
+shape = SubResource("forma_ParedeEsquerda")
+
+[node name="ParedeDireita" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.25, 1.25, 0)
+collision_layer = 4
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="ParedeDireita"]
+mesh = SubResource("mesh_ParedeDireita")
+
+[node name="Forma" type="CollisionShape3D" parent="ParedeDireita"]
+shape = SubResource("forma_ParedeDireita")
