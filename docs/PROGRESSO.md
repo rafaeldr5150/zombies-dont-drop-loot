@@ -1,7 +1,8 @@
 # Progresso
 
 ## Fase atual
-**Fase 1 (uma sala jogável)**: implementada, esperando o OK de quem vai testar.
+Fase 1 aprovada (pedido para seguir à Fase 2).
+**Fase 2 (zumbis e combate)**: implementada, esperando o OK de quem vai testar.
 
 ## Caminho do Godot
 No ambiente da nuvem: `/home/user/godot/Godot_v4.7.2-stable_linux.x86_64` (4.7.2.stable.official).
@@ -16,12 +17,22 @@ No computador: ainda não informado (não é preciso enquanto a sessão for na n
 - O sprite é esticado 1,62x na altura para compensar a inclinação da câmera, e não faz sombra.
 - Fiscais da Fase 1: sem erros no Godot e nenhum item "NÃO CUMPRIDO" (rodados por agentes comuns lendo os arquivos em `.claude/agents/`).
 - Velocidades: as do 2D divididas por 20 (andar 5 m/s, correr 9 m/s).
-- Camadas de colisão: jogador 1, zumbis 2 (Fase 2), cenário 4.
+- Camadas de colisão: jogador 1, zumbis 2, cenário 4.
+- Navegação montada quando a sala abre (`scripts/3d/Sala.gd`), com folga de 0,75 m dos obstáculos. Com 0,5 m o zumbi encalhava na quina.
+- Golpe na direção do clique: alcance 2,2 m, 60 graus para cada lado, 15 de dano, sem tempo de espera (como no 2D).
+- Zumbi: 50 de vida, 2,5 m/s, 12 de dano a cada 1,5 s, enxerga a 10 m.
+- Golpes (seus e dos zumbis) não atravessam paredes nem caixas.
+- Fiscais da Fase 2: sem erros no Godot, nenhum item "NÃO CUMPRIDO"; o golpe através da barreira, achado por eles, foi corrigido.
+- O personagem pisca ao levar dano; o zumbi pisca ao ser atingido.
 
 ## Perguntas em aberto
-- "Lucas" ou "Joey" nos textos (antes da Fase 2).
+- "Lucas" ou "Joey" nos textos (os textos não foram alterados).
 - Quer um indicador de fôlego no HUD? E a munição (não existe tiro)?
 - Origem das imagens de `assets/sprites/` (para o CREDITOS.md).
+
+## A observar
+- Num teste acelerado e sem janela, o Jolt avisou uma vez "job system exceeded the maximum number of jobs". Não apareceu rodando normalmente.
+- Da 6ª morte em diante a tela de morte aparece sem fragmento (só existem 5).
 
 ## Avisos conhecidos (vêm do código 2D antigo)
 - `assets/sprites/joey.png` é um JPEG com nome de PNG: o Godot dá erro ao importar. O jogo usa a cópia em `assets/sprites/limpos/`.

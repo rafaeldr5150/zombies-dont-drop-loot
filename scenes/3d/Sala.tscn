@@ -1,4 +1,6 @@
-[gd_scene load_steps=13 format=3]
+[gd_scene load_steps=22 format=3]
+
+[ext_resource type="Script" path="res://scripts/3d/Sala.gd" id="1"]
 
 [sub_resource type="StandardMaterial3D" id="chao"]
 albedo_color = Color(0.32, 0.3, 0.28, 1)
@@ -41,7 +43,39 @@ material = SubResource("parede")
 [sub_resource type="BoxShape3D" id="forma_ParedeDireita"]
 size = Vector3(0.5, 2.5, 12)
 
-[node name="Sala" type="Node3D"]
+[sub_resource type="NavigationMesh" id="navmesh"]
+geometry_parsed_geometry_type = 1
+geometry_collision_mask = 4
+agent_height = 2.0
+agent_radius = 0.75
+
+[sub_resource type="StandardMaterial3D" id="caixa"]
+albedo_color = Color(0.55, 0.38, 0.2, 1)
+
+[sub_resource type="BoxMesh" id="mesh_Barreira"]
+size = Vector3(1, 1.2, 5)
+material = SubResource("caixa")
+
+[sub_resource type="BoxShape3D" id="forma_Barreira"]
+size = Vector3(1, 1.2, 5)
+
+[sub_resource type="BoxMesh" id="mesh_Caixa1"]
+size = Vector3(1, 1, 1)
+material = SubResource("caixa")
+
+[sub_resource type="BoxShape3D" id="forma_Caixa1"]
+size = Vector3(1, 1, 1)
+
+[sub_resource type="BoxMesh" id="mesh_Caixa2"]
+size = Vector3(1, 1, 1)
+material = SubResource("caixa")
+
+[sub_resource type="BoxShape3D" id="forma_Caixa2"]
+size = Vector3(1, 1, 1)
+
+[node name="Sala" type="NavigationRegion3D"]
+navigation_mesh = SubResource("navmesh")
+script = ExtResource("1")
 
 [node name="Chao" type="StaticBody3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, 0)
@@ -97,3 +131,36 @@ mesh = SubResource("mesh_ParedeDireita")
 
 [node name="Forma" type="CollisionShape3D" parent="ParedeDireita"]
 shape = SubResource("forma_ParedeDireita")
+
+[node name="Barreira" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0.6, 0)
+collision_layer = 4
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Barreira"]
+mesh = SubResource("mesh_Barreira")
+
+[node name="Forma" type="CollisionShape3D" parent="Barreira"]
+shape = SubResource("forma_Barreira")
+
+[node name="Caixa1" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0.5, -3)
+collision_layer = 4
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Caixa1"]
+mesh = SubResource("mesh_Caixa1")
+
+[node name="Forma" type="CollisionShape3D" parent="Caixa1"]
+shape = SubResource("forma_Caixa1")
+
+[node name="Caixa2" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 0.5, 2.5)
+collision_layer = 4
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Caixa2"]
+mesh = SubResource("mesh_Caixa2")
+
+[node name="Forma" type="CollisionShape3D" parent="Caixa2"]
+shape = SubResource("forma_Caixa2")
